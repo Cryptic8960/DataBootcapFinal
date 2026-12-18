@@ -2,9 +2,9 @@
 
 ## 1. Introduction
 
-**OverView** This project focuses on combining data about county-level crop yields from the USDA (United States Department of Agriculture) with data about county-level monthly weather from the NOAA (National Oceanic and Atmospheric Administration) and asks whether knowing about the weather can improve yield predictions. 
+**OverView:** This project focuses on combining data about county-level crop yields from the USDA (United States Department of Agriculture) with data about county-level monthly weather from the NOAA (National Oceanic and Atmospheric Administration) and asks whether knowing about the weather can improve yield predictions. 
 
-**Predictive Task** For 2018-2025, given a county, crop, and year, predict the yield (in terms of log to normalize and scale). To see if weather is useful, compare a model that uses it against a baseline that knows everything except it. 
+**Predictive Task:** For 2018-2025, given a county, crop, and year, predict the yield (in terms of log to normalize and scale). To see if weather is useful, compare a model that uses it against a baseline that knows everything except it. 
 
 **Summary of Findings** 
 - After taking into account long-term trends, corn tends to do worse in Julys that are hotter. August PDSI (Palmer Drought Severity Index, where higher means wetter) was the strongest single-month correlation with corn (with a 0.21) and soybeans (with a 0.28).
@@ -28,7 +28,7 @@
 - Add the previous year's September-December weather for each county-year because winter wheat is planted a year before harvest
 - Joined yields to weather on county and year, keeping rows with both
 
-**Resulting Dataset** 17 crops across 2,977 counties from 1910 to 2025. The number of counties reporitng each year varies, specifically toward the end, so some patterns (like the 2024 winter wheat spike) are difficult to interpret. For modeling, I used 1980 onward and dropped 1,254 zero yields (log of 0 is undefined). 
+**Resulting Dataset:** 17 crops across 2,977 counties from 1910 to 2025. The number of counties reporitng each year varies, specifically toward the end, so some patterns (like the 2024 winter wheat spike) are difficult to interpret. For modeling, I used 1980 onward and dropped 1,254 zero yields (log of 0 is undefined). 
 
 **Exploratory Findings**
 - Yields rise over time and some counties are consistently more productive. To account for this, I defined a "yield anomaly," which is just yield divided by the crop-year median divided by the county's average of that ratio minus 1. So a value of 0.10 would mean 10% above normal.
@@ -46,9 +46,9 @@
 
 Splitting by year forces the models to be tested on years that they've never seen.
 
-**Baseline (no weather)** A straight-line trend through each crop's median log yield per year plus each county's average offset from that trend. The models predict the remaining difference "y," which is log yield minus the baseline.
+**Baseline (no weather):** A straight-line trend through each crop's median log yield per year plus each county's average offset from that trend. The models predict the remaining difference "y," which is log yield minus the baseline.
 
-**Features** Each monthly weather variable minus the county's average (from 1980-2012), with missing differences set to 0 (for normal weather). Crop and state are also included, but as categorical inputs. 
+**Features:** Each monthly weather variable minus the county's average (from 1980-2012), with missing differences set to 0 (for normal weather). Crop and state are also included, but as categorical inputs. 
 
 **Models**
 - **Ridge Regression:** one model per crop, using weather variables and their squares so relationships can curve. Variables are standardized and "RidgeCV" picks the penalty from 12 values.
@@ -56,11 +56,11 @@ Splitting by year forces the models to be tested on years that they've never see
 - **TabPFN v2:** a pretrained model that's already been given 4,000 training examples, using the 40 weather features LightGBM ranked highest plus crop and state
 - **Ensemble:** a weighted average of the three models above. Non-negative least squares on the validation years chose the weights, and then it was normalized to sum to one.
 
-**Evaluation Metrics** R^2 on the anomaly and on log yield, RMSE on log yield, and MAPE on actual yield after converting back with "np.exp".
+**Evaluation Metrics:** R^2 on the anomaly and on log yield, RMSE on log yield, and MAPE on actual yield after converting back with "np.exp".
 
 ## 4. Results and Interpretation 
 
-**Ensemble Weights** The validation years gave approximately 17% of the weight to Ridge and 83% to LightGBM. TabPFN received zero weight, so it only appears in its individual score. 
+**Ensemble Weights:** The validation years gave approximately 17% of the weight to Ridge and 83% to LightGBM. TabPFN received zero weight, so it only appears in its individual score. 
 
 **Test Performance (2018-2025)**
 
@@ -81,7 +81,7 @@ Splitting by year forces the models to be tested on years that they've never see
 
 ## 5. Conclusion and Next Steps
 
-**Summary** I built a county-level dataset that connected crop yields with weather for 17 crops. I adjusted yields for trend and county differences, compared Ridge, LightGBM, TabPFN, and an ensemble against the baseline (no weather). LightGBM performed best. It reduced test error from 19.4% to 18.1% MAPE, showing that weather moderately improves predictions. 
+**Summary:** I built a county-level dataset that connected crop yields with weather for 17 crops. I adjusted yields for trend and county differences, compared Ridge, LightGBM, TabPFN, and an ensemble against the baseline (no weather). LightGBM performed best. It reduced test error from 19.4% to 18.1% MAPE, showing that weather moderately improves predictions. 
 
 **Possible Next Steps**
 - Add more predictors (soil quality, planting dates, fertilizer use) as weather alone explain very little of the remaining error.

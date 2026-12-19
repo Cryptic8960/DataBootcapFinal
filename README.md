@@ -1,4 +1,5 @@
 # Can Weather Predict Crop Yields? 
+By: Kevin Singh and Derick Luo
 
 ## 1. Introduction
 

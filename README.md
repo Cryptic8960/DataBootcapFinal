@@ -28,10 +28,10 @@
 - Add the previous year's September-December weather for each county-year because winter wheat is planted a year before harvest
 - Joined yields to weather on county and year, keeping rows with both
 
-**Resulting Dataset:** 17 crops across 2,977 counties from 1910 to 2025. The number of counties reporitng each year varies, specifically toward the end, so some patterns (like the 2024 winter wheat spike) are difficult to interpret. For modeling, I used 1980 onward and dropped 1,254 zero yields (log of 0 is undefined). 
+**Resulting Dataset:** 17 crops across 2,977 counties from 1910 to 2025. The number of counties reporitng each year varies, specifically toward the end, so some patterns (like the 2024 winter wheat spike) are difficult to interpret. For modeling, we used 1980 onward and dropped 1,254 zero yields (log of 0 is undefined). 
 
 **Exploratory Findings**
-- Yields rise over time and some counties are consistently more productive. To account for this, I defined a "yield anomaly," which is just yield divided by the crop-year median divided by the county's average of that ratio minus 1. So a value of 0.10 would mean 10% above normal.
+- Yields rise over time and some counties are consistently more productive. To account for this, we defined a "yield anomaly," which is just yield divided by the crop-year median divided by the county's average of that ratio minus 1. So a value of 0.10 would mean 10% above normal.
 - Weather was measured against its respective county's average. This way the plots and correlations can reflect unusual weather rather than climate differences between places.
 
 ## 3. Models and Methods 
@@ -81,7 +81,7 @@ Splitting by year forces the models to be tested on years that they've never see
 
 ## 5. Conclusion and Next Steps
 
-**Summary:** I built a county-level dataset that connected crop yields with weather for 17 crops. I adjusted yields for trend and county differences, compared Ridge, LightGBM, TabPFN, and an ensemble against the baseline (no weather). LightGBM performed best. It reduced test error from 19.4% to 18.1% MAPE, showing that weather moderately improves predictions. 
+**Summary:** We built a county-level dataset that connected crop yields with weather for 17 crops. We adjusted yields for trend and county differences, compared Ridge, LightGBM, TabPFN, and an ensemble against the baseline (no weather). LightGBM performed best. It reduced test error from 19.4% to 18.1% MAPE, showing that weather moderately improves predictions. 
 
 **Possible Next Steps**
 - Add more predictors (soil quality, planting dates, fertilizer use) as weather alone explain very little of the remaining error.

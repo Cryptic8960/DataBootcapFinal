@@ -5,7 +5,9 @@ By: Kevin Singh and Derick Luo
 
 **OverView:** This project focuses on combining data about county-level crop yields from the USDA (United States Department of Agriculture) with data about county-level monthly weather from the NOAA (National Oceanic and Atmospheric Administration) and asks whether knowing about the weather can improve yield predictions. 
 
-**Predictive Task:** For 2018-2025, given a county, crop, and year, predict the yield (in terms of log to normalize and scale). To see if weather is useful, compare a model that uses it against a baseline that knows everything except it. 
+**Predictive Task:** For 2018-2025, given a county, crop, and year, predict the yield (in terms of log to normalize and scale). To see if weather is useful, compare a model that uses it against a baseline that knows everything except it. So in our models, y is going to be yield, and we vary X to determine whether we can find significance in weather.
+
+**Potential Real-Life Uses:** If we determine that weather significantly impacts crop yields, we can identify which types of weather farmers should look for and provide planning solutions for specific crop groups to ensure the food supply isn't disrupted by certain weather conditions. 
 
 **Summary of Findings** 
 - After taking into account long-term trends, corn tends to do worse in Julys that are hotter. August PDSI (Palmer Drought Severity Index, where higher means wetter) was the strongest single-month correlation with corn (with a 0.21) and soybeans (with a 0.28).
@@ -52,6 +54,8 @@ Splitting by year forces the models to be tested on years that they've never see
 **Features:** Each monthly weather variable minus the county's average (from 1980-2012), with missing differences set to 0 (for normal weather). Crop and state are also included, but as categorical inputs. 
 
 **Models**
+We decided to use a variety of models in order to see if the data might be better suited to a particular learning method. These include models for which we tuned the parameters, as well as pre-tuned models from Hugging Face. They are below:
+
 - **Ridge Regression:** one model per crop, using weather variables and their squares so relationships can curve. Variables are standardized and "RidgeCV" picks the penalty from 12 values.
 - **LightGBM:** one gradient-boosted tree model for all crops, with 3,000 trees and early stopped after 100 rounds without any improvement in validation.
 - **TabPFN v2:** a pretrained model that's already been given 4,000 training examples, using the 40 weather features LightGBM ranked highest plus crop and state
